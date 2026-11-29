@@ -8,13 +8,19 @@ let GLOBAL_Z = 50;
 export const DragWrapper = ({ children, defaultX, defaultY }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [wire, wireshark] = useState(true)
-
+  const [latency, setLatency] = useState(true)
+  
+  const delay = useDispatch()
   const nodeRef = React.useRef(null);
   const dispatch = useDispatch();
-
   const network = useDispatch()
   
+  const setDelay = (data) => {
+     data.time(seconds, data.x)
+  }
+
   const networkHandle = (networkData) => {
+    setDelay(1000)
     dispatch(setNetwork(networkData.x, networkData.y))
   }
   const handleMouseDown = () => {
