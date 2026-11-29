@@ -7,10 +7,16 @@ let GLOBAL_Z = 50;
 
 export const DragWrapper = ({ children, defaultX, defaultY }) => {
   const [isDragging, setIsDragging] = useState(false);
+  const [wire, wireshark] = useState(true)
 
   const nodeRef = React.useRef(null);
   const dispatch = useDispatch();
 
+  const network = useDispatch()
+  
+  const networkHandle = (networkData) => {
+    dispatch(setNetwork(networkData.x, networkData.y))
+  }
   const handleMouseDown = () => {
     setIsDragging(true);
   };
